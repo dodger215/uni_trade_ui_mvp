@@ -1,0 +1,2285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uni Trade Solution - University Marketplace</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f9fafb;
+            color: #111827;
+            line-height: 1.5;
+        }
+
+        .app-container {
+            max-width: 428px;
+            margin: 0 auto;
+            background-color: white;
+            min-height: 100vh;
+            position: relative;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            color: white;
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header h1 {
+            font-size: 1.25rem;
+            font-weight: bold;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn {
+            padding: 0.5rem;
+            border: none;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.2s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background-color: #2563eb;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #1d4ed8;
+        }
+
+        .btn-secondary {
+            background-color: white;
+            color: #374151;
+            border: 1px solid #d1d5db;
+        }
+
+        .btn-secondary:hover {
+            background-color: #f3f4f6;
+        }
+
+        .btn-ghost {
+            background-color: transparent;
+            color: white;
+        }
+
+        .btn-ghost:hover {
+            background-color: rgba(255,255,255,0.1);
+        }
+
+        .cart-icon {
+            position: relative;
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -0.25rem;
+            right: -0.25rem;
+            background-color: #ef4444;
+            color: white;
+            font-size: 0.75rem;
+            padding: 0.125rem 0.375rem;
+            border-radius: 9999px;
+            min-width: 1.25rem;
+            text-align: center;
+        }
+
+        .search-section {
+            padding: 1rem;
+            background-color: white;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .search-bar {
+            position: relative;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 0.75rem 1rem 0.75rem 2.5rem;
+            border: 1px solid #d1d5db;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.2s;
+        }
+
+        .search-bar input:focus {
+            ring: 2px;
+            ring-color: #2563eb;
+            border-color: transparent;
+            box-shadow: 0 0 0 2px #93c5fd;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 0.75rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #9ca3af;
+        }
+
+        .categories-section {
+            padding: 1rem;
+            background-color: white;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .categories-scroll {
+            display: flex;
+            gap: 0.75rem;
+            overflow-x: auto;
+            padding-bottom: 0.5rem;
+        }
+
+        .category-btn {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            border-radius: 9999px;
+            white-space: nowrap;
+            font-size: 0.875rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+        }
+
+        .category-btn.active {
+            background-color: #2563eb;
+            color: white;
+        }
+
+        .category-btn:not(.active) {
+            background-color: #f3f4f6;
+            color: #374151;
+        }
+
+        .category-btn:hover:not(.active) {
+            background-color: #e5e7eb;
+        }
+
+        .main-content {
+            padding: 1rem;
+            padding-bottom: 5rem;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: #111827;
+        }
+
+        .item-count {
+            font-size: 0.875rem;
+            color: #6b7280;
+        }
+
+        .item-card {
+            background-color: white;
+            border-radius: 0.5rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            border: 1px solid #e5e7eb;
+            overflow: hidden;
+            margin-bottom: 1rem;
+            transition: all 0.2s;
+        }
+
+        .item-card:hover {
+            box-shadow: 0 4px 6px rgba(0,0,0,0.15);
+        }
+
+        .item-image {
+            height: 12rem;
+            background-color: #f3f4f6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #9ca3af;
+            font-size: 1.5rem;
+            position: relative;
+        }
+
+        .item-badges {
+            position: absolute;
+            top: 0.5rem;
+            right: 0.5rem;
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .badge {
+            padding: 0.25rem 0.5rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .badge-sell {
+            background-color: #dcfce7;
+            color: #166534;
+        }
+
+        .badge-trade {
+            background-color: #dbeafe;
+            color: #1d4ed8;
+        }
+
+        .badge-free {
+            background-color: #f3e8ff;
+            color: #7c3aed;
+        }
+
+        .badge-service {
+            background-color: #fed7aa;
+            color: #ea580c;
+        }
+
+        .favorite-btn {
+            position: absolute;
+            top: 0.5rem;
+            left: 0.5rem;
+            background-color: white;
+            border: none;
+            border-radius: 50%;
+            width: 2rem;
+            height: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .item-content {
+            padding: 1rem;
+        }
+
+        .item-title {
+            font-weight: 600;
+            color: #111827;
+            margin-bottom: 0.5rem;
+        }
+
+        .item-price-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .item-price {
+            font-size: 1.125rem;
+            font-weight: bold;
+            color: #2563eb;
+        }
+
+        .item-condition {
+            font-size: 0.875rem;
+            color: #6b7280;
+        }
+
+        .trade-indicator {
+            background-color: #dcfce7;
+            border: 1px solid #bbf7d0;
+            border-radius: 0.5rem;
+            padding: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .trade-indicator-text {
+            color: #166534;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .item-seller {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.875rem;
+            color: #6b7280;
+            margin-bottom: 0.5rem;
+        }
+
+        .item-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.25rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .tag {
+            background-color: #f3f4f6;
+            color: #6b7280;
+            padding: 0.25rem 0.5rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+        }
+
+        .item-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .item-actions .btn {
+            flex: 1;
+            padding: 0.5rem 0.75rem;
+            font-size: 0.875rem;
+        }
+
+        .item-time {
+            font-size: 0.75rem;
+            color: #9ca3af;
+            margin-top: 0.5rem;
+        }
+
+        .navigation {
+            background-color: white;
+            border-top: 1px solid #e5e7eb;
+            padding: 0.5rem;
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 428px;
+            display: flex;
+            justify-content: space-around;
+            z-index: 100;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 0.5rem;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: #6b7280;
+            text-decoration: none;
+        }
+
+        .nav-item.active {
+            color: #2563eb;
+            background-color: #eff6ff;
+        }
+
+        .nav-item:hover:not(.active) {
+            background-color: #f3f4f6;
+        }
+
+        .nav-label {
+            font-size: 0.75rem;
+            margin-top: 0.25rem;
+        }
+
+        .screen {
+            display: none;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 428px;
+            height: 100%;
+            background-color: white;
+            z-index: 200;
+            overflow-y: auto;
+        }
+
+        .modal.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: #374151;
+            margin-bottom: 0.25rem;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #d1d5db;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.2s;
+        }
+
+        .form-input:focus {
+            box-shadow: 0 0 0 2px #93c5fd;
+            border-color: transparent;
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 5rem;
+        }
+
+        .form-select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #d1d5db;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            background-color: white;
+            outline: none;
+        }
+
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.75rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .photo-slot {
+            aspect-ratio: 1;
+            background-color: #f3f4f6;
+            border: 2px dashed #d1d5db;
+            border-radius: 0.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .photo-slot:hover {
+            border-color: #2563eb;
+            background-color: #eff6ff;
+        }
+
+        .radio-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.5rem;
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: center;
+            padding: 0.75rem;
+            border: 1px solid #d1d5db;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .radio-option:hover {
+            background-color: #f9fafb;
+        }
+
+        .radio-option input[type="radio"] {
+            margin-right: 0.5rem;
+        }
+
+        .checkbox-option {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .checkbox-option input[type="checkbox"] {
+            margin-right: 0.5rem;
+        }
+
+        .cart-item {
+            background-color: white;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-bottom: 0.75rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .cart-item-image {
+            width: 4rem;
+            height: 4rem;
+            background-color: #f3f4f6;
+            border-radius: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .cart-item-content {
+            flex: 1;
+        }
+
+        .cart-item-title {
+            font-weight: 600;
+            color: #111827;
+            margin-bottom: 0.25rem;
+        }
+
+        .cart-item-seller {
+            font-size: 0.875rem;
+            color: #6b7280;
+            margin-bottom: 0.5rem;
+        }
+
+        .cart-item-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cart-item-price {
+            font-weight: bold;
+            color: #2563eb;
+        }
+
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .quantity-btn {
+            width: 2rem;
+            height: 2rem;
+            border-radius: 50%;
+            border: 1px solid #d1d5db;
+            background-color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .quantity {
+            width: 2rem;
+            text-align: center;
+        }
+
+        .remove-btn {
+            color: #ef4444;
+            background: none;
+            border: none;
+            font-size: 1.25rem;
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+
+        .cart-summary {
+            background-color: white;
+            border-top: 1px solid #e5e7eb;
+            padding: 1rem;
+            position: sticky;
+            bottom: 0;
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .total-label {
+            font-size: 1.125rem;
+            font-weight: 600;
+        }
+
+        .total-amount {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #2563eb;
+        }
+
+        .order-card {
+            background-color: white;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.75rem;
+        }
+
+        .order-id {
+            font-weight: 600;
+            color: #111827;
+        }
+
+        .order-date {
+            font-size: 0.875rem;
+            color: #6b7280;
+        }
+
+        .status-badge {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        .status-processing {
+            background-color: #fef3c7;
+            color: #d97706;
+        }
+
+        .status-transit {
+            background-color: #dbeafe;
+            color: #2563eb;
+        }
+
+        .status-delivered {
+            background-color: #dcfce7;
+            color: #16a34a;
+        }
+
+        .order-items {
+            margin-bottom: 0.75rem;
+        }
+
+        .order-item {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.875rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .order-total {
+            border-top: 1px solid #e5e7eb;
+            padding-top: 0.75rem;
+        }
+
+        .order-total-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .order-total-amount {
+            font-weight: bold;
+            color: #2563eb;
+        }
+
+        .order-details {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.875rem;
+            color: #6b7280;
+            margin-bottom: 0.25rem;
+        }
+
+        .order-actions {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 0.75rem;
+        }
+
+        .profile-header {
+            background-color: white;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .profile-avatar {
+            width: 5rem;
+            height: 5rem;
+            background-color: #2563eb;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 0 auto 1rem;
+            position: relative;
+        }
+
+        .avatar-edit-btn {
+            position: absolute;
+            bottom: -0.25rem;
+            right: -0.25rem;
+            background-color: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 2rem;
+            height: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .profile-name {
+            font-size: 1.25rem;
+            font-weight: bold;
+            color: #111827;
+            margin-bottom: 0.25rem;
+        }
+
+        .profile-info {
+            color: #6b7280;
+            margin-bottom: 0.5rem;
+        }
+
+        .profile-rating {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.25rem;
+            font-size: 0.875rem;
+            color: #6b7280;
+            margin-bottom: 0.75rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .stat-card {
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            text-align: center;
+        }
+
+        .stat-card.blue {
+            background-color: #eff6ff;
+        }
+
+        .stat-card.green {
+            background-color: #f0fdf4;
+        }
+
+        .stat-card.purple {
+            background-color: #faf5ff;
+        }
+
+        .stat-card.orange {
+            background-color: #fff7ed;
+        }
+
+        .stat-number {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-number.blue {
+            color: #2563eb;
+        }
+
+        .stat-number.green {
+            color: #16a34a;
+        }
+
+        .stat-number.purple {
+            color: #9333ea;
+        }
+
+        .stat-number.orange {
+            color: #ea580c;
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            color: #374151;
+        }
+
+        .achievement-card {
+            background-color: #fef3c7;
+            border: 1px solid #fde68a;
+            border-radius: 0.5rem;
+            padding: 0.75rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .achievement-title {
+            font-weight: 500;
+            color: #92400e;
+            margin-bottom: 0.5rem;
+        }
+
+        .achievement-desc {
+            font-size: 0.875rem;
+            color: #d97706;
+        }
+
+        .savings-card {
+            background-color: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            border-radius: 0.5rem;
+            padding: 0.75rem;
+        }
+
+        .savings-title {
+            font-weight: 500;
+            color: #166534;
+            margin-bottom: 0.5rem;
+        }
+
+        .savings-desc {
+            font-size: 0.875rem;
+            color: #16a34a;
+        }
+
+        .menu-list {
+            background-color: white;
+            border-radius: 0.5rem;
+            overflow: hidden;
+        }
+
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            border-bottom: 1px solid #f3f4f6;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .menu-item:last-child {
+            border-bottom: none;
+        }
+
+        .menu-item:hover {
+            background-color: #f9fafb;
+        }
+
+        .menu-label {
+            font-weight: 500;
+            color: #111827;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 3rem 2rem;
+        }
+
+        .empty-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+
+        .empty-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: #111827;
+            margin-bottom: 0.5rem;
+        }
+
+        .empty-desc {
+            color: #6b7280;
+            margin-bottom: 1.5rem;
+        }
+
+        .back-btn {
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            padding: 0.25rem;
+        }
+
+        .icon {
+            width: 1.25rem;
+            height: 1.25rem;
+        }
+
+        .icon-sm {
+            width: 1rem;
+            height: 1rem;
+        }
+
+        @media (max-width: 480px) {
+            .app-container {
+                box-shadow: none;
+            }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="app-container">
+    <!-- Home Screen -->
+    <div id="home-screen" class="screen active">
+        <div class="header">
+            <div class="header-left">
+                <h1>Uni Trade Solution</h1>
+            </div>
+            <div class="header-right">
+                <button class="btn btn-ghost cart-icon" onclick="showCart()">
+                    🛒
+                    <span id="cart-badge" class="cart-badge" style="display: none;">0</span>
+                </button>
+                <button class="btn btn-ghost">🔍</button>
+            </div>
+        </div>
+
+        <div class="search-section">
+            <div class="search-bar">
+                <div class="search-icon">🔍</div>
+                <input type="text" id="search-input" placeholder="Search items, services, majors, or sellers..." oninput="filterItems()">
+            </div>
+        </div>
+
+        <div class="categories-section">
+            <div class="categories-scroll">
+                <button class="category-btn active" onclick="setCategory('all')">🏠 All</button>
+                <button class="category-btn" onclick="setCategory('textbooks')">📚 Textbooks</button>
+                <button class="category-btn" onclick="setCategory('electronics')">💻 Electronics</button>
+                <button class="category-btn" onclick="setCategory('furniture')">☕ Furniture</button>
+                <button class="category-btn" onclick="setCategory('clothing')">👕 Clothing</button>
+                <button class="category-btn" onclick="setCategory('services')">👤 Services</button>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="section-header">
+                <h2 class="section-title">All Items & Services</h2>
+                <span id="item-count" class="item-count">13 listings</span>
+            </div>
+
+            <div id="items-container">
+                <!-- Items will be populated by JavaScript -->
+            </div>
+
+            <div id="empty-state" class="empty-state" style="display: none;">
+                <div class="empty-icon">📦</div>
+                <h3 class="empty-title">No items or services found</h3>
+                <p class="empty-desc">Try adjusting your search or category filter</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Item Screen -->
+    <div id="add-screen" class="screen">
+        <div class="header">
+            <div class="header-left">
+                <h1>Add Item/Service</h1>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="item-card">
+                <div class="item-content" style="text-align: center; padding: 3rem 1.5rem;">
+                    <div style="font-size: 3rem; color: #9ca3af; margin-bottom: 1rem;">➕</div>
+                    <h3 style="font-size: 1.125rem; font-weight: 600; color: #111827; margin-bottom: 0.5rem;">List Your Item or Service</h3>
+                    <p style="color: #6b7280; margin-bottom: 1.5rem;">Help fellow students by selling, trading, giving away items, or offering services</p>
+
+                    <div style="display: flex; flex-direction: column; gap: 1rem;">
+                        <button class="btn btn-primary" onclick="showUploadForm('item')">📚 List an Item</button>
+                        <button class="btn" style="background-color: #ea580c; color: white;" onclick="showUploadForm('service')">👤 Offer a Service</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Screen -->
+    <div id="profile-screen" class="screen">
+        <div class="header">
+            <div class="header-left">
+                <h1>My Profile</h1>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="profile-header">
+                <div class="profile-avatar">
+                    JD
+                    <button class="avatar-edit-btn" onclick="showProfileEdit()">✏️</button>
+                </div>
+                <h2 class="profile-name">John Doe</h2>
+                <p class="profile-info">Senior • Computer Science</p>
+                <div class="profile-rating">
+                    ⭐ 4.9 rating • 15 transactions
+                </div>
+                <button class="btn btn-secondary" onclick="showProfileEdit()">✏️ Edit Profile</button>
+            </div>
+
+            <div class="item-card">
+                <div class="item-content">
+                    <h3 style="font-weight: 600; color: #111827; margin-bottom: 0.75rem;">Trade & Commerce Stats</h3>
+                    <div class="stats-grid">
+                        <div class="stat-card blue">
+                            <div class="stat-number blue">8</div>
+                            <div class="stat-label">Items Sold</div>
+                        </div>
+                        <div class="stat-card green">
+                            <div class="stat-number green">12</div>
+                            <div class="stat-label">Successful Trades</div>
+                        </div>
+                        <div class="stat-card purple">
+                            <div class="stat-number purple">5</div>
+                            <div class="stat-label">Orders Placed</div>
+                        </div>
+                        <div class="stat-card orange">
+                            <div class="stat-number orange">15</div>
+                            <div class="stat-label">Services Done</div>
+                        </div>
+                    </div>
+
+                    <div class="achievement-card">
+                        <h4 class="achievement-title">🏆 Barter Champion</h4>
+                        <p class="achievement-desc">Successfully completed 12 service-for-service exchanges this semester!</p>
+                    </div>
+
+                    <div class="savings-card">
+                        <h4 class="savings-title">💰 Total Savings</h4>
+                        <p class="savings-desc">Saved ₵890 through trades and smart shopping this month!</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-list">
+                <div class="menu-item"><span class="menu-label">My Listings</span> <span>›</span></div>
+                <div class="menu-item"><span class="menu-label">Purchase History</span> <span>›</span></div>
+                <div class="menu-item"><span class="menu-label">Active Trades</span> <span>›</span></div>
+                <div class="menu-item"><span class="menu-label">Trade History</span> <span>›</span></div>
+                <div class="menu-item"><span class="menu-label">Saved Items</span> <span>›</span></div>
+                <div class="menu-item"><span class="menu-label">Payment Methods</span> <span>›</span></div>
+                <div class="menu-item"><span class="menu-label">Delivery Addresses</span> <span>›</span></div>
+                <div class="menu-item"><span class="menu-label">Messages</span> <span>›</span></div>
+                <div class="menu-item"><span class="menu-label">Barter Preferences</span> <span>›</span></div>
+                <div class="menu-item"><span class="menu-label">Settings</span> <span>›</span></div>
+                <div class="menu-item"><span class="menu-label">Help & Support</span> <span>›</span></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Modal -->
+    <div id="cart-modal" class="modal">
+        <div class="header">
+            <div class="header-left">
+                <button class="back-btn" onclick="hideCart()">‹</button>
+                <h1>Shopping Cart</h1>
+            </div>
+        </div>
+
+        <div id="cart-content" class="main-content">
+            <!-- Cart items will be populated by JavaScript -->
+        </div>
+
+        <div id="cart-summary" class="cart-summary" style="display: none;">
+            <div class="total-row">
+                <span class="total-label">Total</span>
+                <span id="cart-total" class="total-amount">₵0</span>
+            </div>
+            <button class="btn btn-primary" style="width: 100%; padding: 0.75rem;" onclick="showCheckout()">
+                💳 Proceed to Checkout
+            </button>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div id="checkout-modal" class="modal">
+        <div class="header">
+            <div class="header-left">
+                <button class="back-btn" onclick="hideCheckout()">‹</button>
+                <h1>Checkout</h1>
+            </div>
+            <div class="header-right">
+                <button class="btn btn-ghost">Save</button>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <!-- Order Summary -->
+            <div class="item-card">
+                <div class="item-content">
+                    <h3 style="font-weight: 600; color: #111827; margin-bottom: 0.75rem;">Order Summary</h3>
+                    <div id="checkout-items">
+                        <!-- Items will be populated by JavaScript -->
+                    </div>
+                    <div style="border-top: 1px solid #e5e7eb; padding-top: 0.5rem; margin-top: 0.5rem;">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <span style="font-weight: 600; font-size: 1.125rem;">Total</span>
+                            <span id="checkout-total" style="font-weight: bold; font-size: 1.25rem; color: #2563eb;">₵0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Delivery Method -->
+            <div class="item-card">
+                <div class="item-content">
+                    <h3 style="font-weight: 600; color: #111827; margin-bottom: 0.75rem;">Delivery Method</h3>
+                    <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                        <div class="radio-option">
+                            <input type="radio" name="delivery" value="pickup" checked>
+                            <div>
+                                <div style="font-weight: 500;">Campus Pickup</div>
+                                <div style="font-size: 0.875rem; color: #6b7280;">Meet at university location - Free</div>
+                            </div>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" name="delivery" value="delivery">
+                            <div>
+                                <div style="font-weight: 500;">Campus Delivery</div>
+                                <div style="font-size: 0.875rem; color: #6b7280;">Delivered to your dorm/location - ₵10</div>
+                            </div>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" name="delivery" value="service">
+                            <div>
+                                <div style="font-weight: 500;">Service at Location</div>
+                                <div style="font-size: 0.875rem; color: #6b7280;">For services - Arranged separately</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Delivery Address -->
+            <div class="item-card">
+                <div class="item-content">
+                    <h3 style="font-weight: 600; color: #111827; margin-bottom: 0.75rem;">Delivery Address</h3>
+                    <div class="form-group">
+                        <input type="text" class="form-input" placeholder="Building/Hall Name">
+                    </div>
+                    <div class="form-group">
+                        <input type="text" class="form-input" placeholder="Room Number">
+                    </div>
+                    <div class="form-group">
+                        <textarea class="form-input form-textarea" placeholder="Additional instructions (optional)"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Payment Method -->
+            <div class="item-card">
+                <div class="item-content">
+                    <h3 style="font-weight: 600; color: #111827; margin-bottom: 0.75rem;">Payment Method</h3>
+                    <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                        <div class="radio-option">
+                            <input type="radio" name="payment" value="momo" checked>
+                            <div style="flex: 1;">
+                                <div style="font-weight: 500;">Mobile Money</div>
+                                <div style="font-size: 0.875rem; color: #6b7280;">MTN, Vodafone, AirtelTigo</div>
+                            </div>
+                            <span style="color: #16a34a;">📱</span>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" name="payment" value="card">
+                            <div style="flex: 1;">
+                                <div style="font-weight: 500;">Card Payment</div>
+                                <div style="font-size: 0.875rem; color: #6b7280;">Visa, Mastercard</div>
+                            </div>
+                            <span style="color: #2563eb;">💳</span>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" name="payment" value="cash">
+                            <div style="flex: 1;">
+                                <div style="font-weight: 500;">Cash on Delivery</div>
+                                <div style="font-size: 0.875rem; color: #6b7280;">Pay when you receive</div>
+                            </div>
+                            <span>💵</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Place Order Button -->
+            <div class="item-card">
+                <div class="item-content">
+                    <button class="btn btn-primary" style="width: 100%; padding: 0.75rem;" onclick="placeOrder()">
+                        ✅ Place Order - ₵<span id="final-total">0</span>
+                    </button>
+                    <p style="font-size: 0.75rem; color: #9ca3af; text-align: center; margin-top: 0.5rem;">
+                        By ordering, you agree to our community guidelines and terms of service.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Orders Modal -->
+    <div id="orders-modal" class="modal">
+        <div class="header">
+            <div class="header-left">
+                <button class="back-btn" onclick="hideOrders()">‹</button>
+                <h1>My Orders</h1>
+            </div>
+        </div>
+
+        <div id="orders-content" class="main-content">
+            <!-- Orders will be populated by JavaScript -->
+        </div>
+    </div>
+
+    <!-- Upload Form Modal -->
+    <div id="upload-modal" class="modal">
+        <div class="header">
+            <div class="header-left">
+                <button class="back-btn" onclick="hideUploadForm()">‹</button>
+                <h1 id="upload-title">Add New Item</h1>
+            </div>
+            <div class="header-right">
+                <button class="btn btn-ghost">Save</button>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <!-- Photo Upload -->
+            <div class="item-card">
+                <div class="item-content">
+                    <h3 style="font-weight: 600; color: #111827; margin-bottom: 0.75rem;" id="photo-section-title">Item Photos</h3>
+                    <div class="photo-grid">
+                        <div class="photo-slot">
+                            <div style="font-size: 1.5rem; color: #9ca3af; margin-bottom: 0.25rem;">➕</div>
+                            <span style="font-size: 0.75rem; color: #6b7280;">Add Photo</span>
+                        </div>
+                        <div class="photo-slot">
+                            <div style="font-size: 1.5rem; color: #9ca3af; margin-bottom: 0.25rem;">➕</div>
+                            <span style="font-size: 0.75rem; color: #6b7280;">Add Photo</span>
+                        </div>
+                        <div class="photo-slot">
+                            <div style="font-size: 1.5rem; color: #9ca3af; margin-bottom: 0.25rem;">➕</div>
+                            <span style="font-size: 0.75rem; color: #6b7280;">Add Photo</span>
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 0.5rem; margin-top: 0.75rem;">
+                        <button class="btn btn-primary" style="flex: 1; font-size: 0.875rem;">📷 Camera</button>
+                        <button class="btn btn-secondary" style="flex: 1; font-size: 0.875rem;">🖼️ Gallery</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Basic Information -->
+            <div class="item-card">
+                <div class="item-content">
+                    <h3 style="font-weight: 600; color: #111827; margin-bottom: 0.75rem;">Basic Information</h3>
+                    <div class="form-group">
+                        <label class="form-label" id="title-label">Item Title</label>
+                        <input type="text" class="form-input" id="item-title" placeholder="e.g., MacBook Pro 2021">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Category</label>
+                        <select class="form-select" id="item-category">
+                            <option>Select Category</option>
+                            <option value="textbooks">Textbooks</option>
+                            <option value="electronics">Electronics</option>
+                            <option value="furniture">Furniture</option>
+                            <option value="clothing">Clothing</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" id="condition-label">Condition</label>
+                        <select class="form-select" id="item-condition">
+                            <option>Select Condition</option>
+                            <option value="new">New</option>
+                            <option value="excellent">Excellent</option>
+                            <option value="good">Good</option>
+                            <option value="fair">Fair</option>
+                            <option value="poor">Poor</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pricing & Trading -->
+            <div class="item-card">
+                <div class="item-content">
+                    <h3 style="font-weight: 600; color: #111827; margin-bottom: 0.75rem;">Pricing & Trading</h3>
+                    <div class="form-group">
+                        <label class="form-label">Listing Type</label>
+                        <div class="radio-grid">
+                            <div class="radio-option">
+                                <input type="radio" name="listingType" value="sell">
+                                <span style="font-size: 0.875rem;">💰 For Sale</span>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" name="listingType" value="trade">
+                                <span style="font-size: 0.875rem;">🔄 Trade Only</span>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" name="listingType" value="free">
+                                <span style="font-size: 0.875rem;">🆓 Free</span>
+                            </div>
+                            <div class="radio-option">
+                                <input type="radio" name="listingType" value="both">
+                                <span style="font-size: 0.875rem;">💱 Sale or Trade</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" id="price-label">Price (₵)</label>
+                        <input type="number" class="form-input" placeholder="Enter price in Cedis">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Open to trades? What are you looking for?</label>
+                        <textarea class="form-input form-textarea" placeholder="e.g., Looking for tutoring services, other textbooks, or computer equipment"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Description -->
+            <div class="item-card">
+                <div class="item-content">
+                    <h3 style="font-weight: 600; color: #111827; margin-bottom: 0.75rem;">Description</h3>
+                    <textarea class="form-input form-textarea" id="item-description" placeholder="Describe your item's condition, features, and any important details..." style="min-height: 6rem;"></textarea>
+                </div>
+            </div>
+
+            <!-- Publish Button -->
+            <div class="item-card">
+                <div class="item-content">
+                    <button class="btn btn-primary" style="width: 100%; padding: 0.75rem;" onclick="publishItem()">
+                        🚀 Publish <span id="publish-type">Item</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Edit Modal -->
+    <div id="profile-edit-modal" class="modal">
+        <div class="header">
+            <div class="header-left">
+                <button class="back-btn" onclick="hideProfileEdit()">‹</button>
+                <h1>Edit Profile</h1>
+            </div>
+            <div class="header-right">
+                <button class="btn btn-ghost">Save</button>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <!-- Profile Picture -->
+            <div class="item-card">
+                <div class="item-content">
+                    <h3 style="font-weight: 600; color: #111827; margin-bottom: 1rem;">Profile Picture</h3>
+                    <div style="text-align: center;">
+                        <div class="profile-avatar" style="margin: 0 auto 1rem;">
+                            JD
+                            <div style="position: absolute; bottom: -0.25rem; right: -0.25rem; background-color: #374151; color: white; border-radius: 50%; width: 2rem; height: 2rem; display: flex; align-items: center; justify-content: center;">
+                                👤
+                            </div>
+                        </div>
+                        <div style="display: flex; gap: 0.5rem; justify-content: center; margin-bottom: 0.5rem;">
+                            <button class="btn btn-primary">📷 Take Photo</button>
+                            <button class="btn btn-secondary">🖼️ Choose from Gallery</button>
+                        </div>
+                        <button style="color: #ef4444; background: none; border: none; font-size: 0.875rem; cursor: pointer;">
+                            Remove Photo
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Personal Information -->
+            <div class="item-card">
+                <div class="item-content">
+                    <h3 style="font-weight: 600; color: #111827; margin-bottom: 0.75rem;">Personal Information</h3>
+                    <div class="form-group">
+                        <label class="form-label">Full Name</label>
+                        <input type="text" class="form-input" value="John Doe">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Academic Year</label>
+                        <select class="form-select">
+                            <option>Freshman</option>
+                            <option>Sophomore</option>
+                            <option>Junior</option>
+                            <option selected>Senior</option>
+                            <option>Graduate</option>
+                            <option>Alumni</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Major/Field of Study</label>
+                        <input type="text" class="form-input" value="Computer Science">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Bio (Optional)</label>
+                        <textarea class="form-input form-textarea" placeholder="Tell other students a bit about yourself, your interests, and what you're looking to trade..."></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contact Information -->
+            <div class="item-card">
+                <div class="item-content">
+                    <h3 style="font-weight: 600; color: #111827; margin-bottom: 0.75rem;">Contact Information</h3>
+                    <div class="form-group">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-input" value="john.doe@mvpuni.edu.gh">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Phone Number (Optional)</label>
+                        <input type="tel" class="form-input" placeholder="+233 XX XXX XXXX">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">WhatsApp Number (Optional)</label>
+                        <input type="tel" class="form-input" placeholder="+233 XX XXX XXXX">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Save Button -->
+            <div class="item-card">
+                <div class="item-content">
+                    <button class="btn btn-primary" style="width: 100%; padding: 0.75rem;" onclick="hideProfileEdit()">
+                        💾 Save Profile Changes
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navigation">
+        <a href="#" class="nav-item active" onclick="showScreen('home')">
+            <span style="font-size: 1.5rem;">🏠</span>
+            <span class="nav-label">Home</span>
+        </a>
+        <a href="#" class="nav-item" onclick="showScreen('add')">
+            <span style="font-size: 1.5rem;">➕</span>
+            <span class="nav-label">Add</span>
+        </a>
+        <a href="#" class="nav-item" onclick="showOrders()">
+            <span style="font-size: 1.5rem;">📦</span>
+            <span class="nav-label">Orders</span>
+        </a>
+        <a href="#" class="nav-item" onclick="showScreen('profile')">
+            <span style="font-size: 1.5rem;">👤</span>
+            <span class="nav-label">Profile</span>
+        </a>
+    </nav>
+</div>
+
+<script>
+    // Global state
+    let currentCategory = 'all';
+    let currentScreen = 'home';
+    let cart = [];
+    let orders = [
+        {
+            id: 'ORD001',
+            items: [{ title: 'Calculus III Textbook', price: 180, quantity: 1 }],
+            total: 180,
+            status: 'delivered',
+            orderDate: '2025-08-20',
+            deliveryDate: '2025-08-21',
+            seller: 'Sarah Chen',
+            deliveryMethod: 'Campus Pickup',
+            paymentMethod: 'Mobile Money'
+        },
+        {
+            id: 'ORD002',
+            items: [{ title: 'Computer Repair & Setup', price: 50, quantity: 1 }],
+            total: 50,
+            status: 'completed',
+            orderDate: '2025-08-19',
+            deliveryDate: '2025-08-19',
+            seller: 'Emmanuel Osei',
+            deliveryMethod: 'Service at Location',
+            paymentMethod: 'Cash'
+        }
+    ];
+
+    // Sample items data
+    const sampleItems = [
+        {
+            id: 1,
+            title: "Calculus III Textbook",
+            price: 180,
+            type: "sell",
+            condition: "Good",
+            category: "textbooks",
+            seller: "Sarah Chen",
+            year: "Senior",
+            major: "Engineering",
+            description: "Well-maintained calculus textbook. All pages intact, minimal highlighting.",
+            tags: ["Mathematics", "Engineering", "Stewart"],
+            timePosted: "2 hours ago"
+        },
+        {
+            id: 2,
+            title: "MacBook Pro 2021",
+            price: 3200,
+            type: "sell",
+            condition: "Excellent",
+            category: "electronics",
+            seller: "Mike Rodriguez",
+            year: "Senior",
+            major: "Computer Science",
+            description: "Barely used MacBook Pro. Perfect for coding and design work.",
+            tags: ["Apple", "Laptop", "Programming"],
+            timePosted: "5 hours ago"
+        },
+        {
+            id: 3,
+            title: "Study Desk & Chair Set",
+            price: 0,
+            type: "free",
+            condition: "Fair",
+            category: "furniture",
+            seller: "Emma Thompson",
+            year: "Senior",
+            major: "Business",
+            description: "Free desk and chair set. Some wear but very functional.",
+            tags: ["Furniture", "Study", "Free"],
+            timePosted: "1 day ago"
+        },
+        {
+            id: 4,
+            title: "Business Formal Suits",
+            price: 120,
+            type: "trade",
+            condition: "Good",
+            category: "clothing",
+            seller: "James Wilson",
+            year: "Senior",
+            major: "Business",
+            description: "Professional suits, size Medium. Looking to trade for casual clothes or tutoring services.",
+            tags: ["Professional", "Formal", "Trade"],
+            timePosted: "3 days ago",
+            wantsInReturn: "Casual clothing or Academic tutoring (10 hours)",
+            tradeValue: "₵120 equivalent"
+        },
+        {
+            id: 5,
+            title: "iPad with Apple Pencil",
+            price: 1400,
+            type: "sell",
+            condition: "Good",
+            category: "electronics",
+            seller: "Lisa Park",
+            year: "Senior",
+            major: "Art",
+            description: "Great for digital art and note-taking. Includes screen protector.",
+            tags: ["iPad", "Apple Pencil", "Digital Art"],
+            timePosted: "6 hours ago"
+        },
+        {
+            id: 6,
+            title: "Mathematics Tutoring",
+            price: 25,
+            type: "service",
+            condition: "Available",
+            category: "services",
+            seller: "David Kwame",
+            year: "Graduate",
+            major: "Mathematics",
+            description: "Experienced math tutor offering help with Calculus, Statistics, and Linear Algebra. ₵25/hour or trade for other services.",
+            tags: ["Tutoring", "Mathematics", "Calculus", "Statistics"],
+            timePosted: "1 hour ago",
+            acceptsTrade: true,
+            wantsInReturn: "Computer repair services or graphic design work"
+        },
+        {
+            id: 7,
+            title: "Photography Services",
+            price: 80,
+            type: "service",
+            condition: "Available",
+            category: "services",
+            seller: "Grace Mensah",
+            year: "Junior",
+            major: "Visual Arts",
+            description: "Professional photography for events, portraits, and graduation photos. Starting from ₵80 per session.",
+            tags: ["Photography", "Events", "Portraits", "Graduation"],
+            timePosted: "3 hours ago"
+        },
+        {
+            id: 8,
+            title: "Computer Repair & Setup",
+            price: 50,
+            type: "service",
+            condition: "Available",
+            category: "services",
+            seller: "Emmanuel Osei",
+            year: "Senior",
+            major: "Computer Science",
+            description: "Fast and reliable computer repair, software installation, and system optimization. ₵50 base fee or service exchange.",
+            tags: ["Computer Repair", "Software", "Technology", "Setup"],
+            timePosted: "5 hours ago",
+            acceptsTrade: true,
+            wantsInReturn: "Photography services or academic tutoring"
+        },
+        {
+            id: 9,
+            title: "English-Twi Translation",
+            price: 15,
+            type: "trade",
+            condition: "Available",
+            category: "services",
+            seller: "Akosua Boateng",
+            year: "Senior",
+            major: "Linguistics",
+            description: "Professional translation services between English and Twi. Looking to trade for web design or cooking services.",
+            tags: ["Translation", "English", "Twi", "Barter"],
+            timePosted: "8 hours ago",
+            wantsInReturn: "Web design services or home cooking (5 meals)",
+            tradeValue: "₵75 equivalent"
+        },
+        {
+            id: 10,
+            title: "Graphic Design Services",
+            price: 40,
+            type: "service",
+            condition: "Available",
+            category: "services",
+            seller: "Kofi Asante",
+            year: "Junior",
+            major: "Graphic Design",
+            description: "Creative graphic design for posters, logos, social media content, and presentations. ₵40 per project.",
+            tags: ["Graphic Design", "Logo", "Posters", "Social Media"],
+            timePosted: "12 hours ago"
+        },
+        {
+            id: 11,
+            title: "Home Cooking Services",
+            price: 20,
+            type: "service",
+            condition: "Available",
+            category: "services",
+            seller: "Ama Yeboah",
+            year: "Sophomore",
+            major: "Nutrition",
+            description: "Healthy home-cooked meals for busy students. Traditional Ghanaian and continental dishes. ₵20 per meal.",
+            tags: ["Cooking", "Meals", "Healthy", "Ghanaian", "Continental"],
+            timePosted: "1 day ago"
+        },
+        {
+            id: 12,
+            title: "Web Development Skills",
+            price: 0,
+            type: "trade",
+            condition: "Available",
+            category: "services",
+            seller: "Prince Addo",
+            year: "Senior",
+            major: "Computer Science",
+            description: "Offering website development and programming lessons. Looking to trade for language tutoring or photography services.",
+            tags: ["Web Development", "Programming", "Skills Exchange", "Barter"],
+            timePosted: "2 days ago",
+            wantsInReturn: "French/Spanish tutoring or event photography",
+            tradeValue: "₵200 equivalent"
+        },
+        {
+            id: 13,
+            title: "Academic Writing Help",
+            price: 0,
+            type: "trade",
+            condition: "Available",
+            category: "services",
+            seller: "Fatima Abdul",
+            year: "Graduate",
+            major: "English Literature",
+            description: "Professional academic writing assistance, essay editing, and research help. Trading for math tutoring or tech support.",
+            tags: ["Academic Writing", "Essays", "Research", "Service Exchange"],
+            timePosted: "1 day ago",
+            wantsInReturn: "Mathematics tutoring or computer troubleshooting",
+            tradeValue: "₵150 equivalent"
+        }
+    ];
+
+    // Utility functions
+    function getTypeColor(type) {
+        switch(type) {
+            case 'sell': return 'badge-sell';
+            case 'trade': return 'badge-trade';
+            case 'free': return 'badge-free';
+            case 'service': return 'badge-service';
+            default: return 'badge-sell';
+        }
+    }
+
+    function getTypeText(type) {
+        switch(type) {
+            case 'sell': return 'For Sale';
+            case 'trade': return 'Trade';
+            case 'free': return 'Free';
+            case 'service': return 'Service';
+            default: return type;
+        }
+    }
+
+    function getStatusColor(status) {
+        switch(status) {
+            case 'processing': return 'status-processing';
+            case 'in_transit': return 'status-transit';
+            case 'completed': return 'status-delivered';
+            case 'delivered': return 'status-delivered';
+            default: return 'status-processing';
+        }
+    }
+
+    function getStatusIcon(status) {
+        switch(status) {
+            case 'processing': return '⏱️';
+            case 'in_transit': return '🚛';
+            case 'completed': return '✅';
+            case 'delivered': return '✅';
+            default: return '📦';
+        }
+    }
+
+    function getStatusText(status) {
+        return status.replace('_', ' ').toUpperCase();
+    }
+
+    // Cart functions
+    function addToCart(item) {
+        if (item.type === 'sell' || item.type === 'service') {
+            const existingItem = cart.find(cartItem => cartItem.id === item.id);
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({ ...item, quantity: 1 });
+            }
+            updateCartBadge();
+            showToast('Added to cart!');
+        }
+    }
+
+    function removeFromCart(itemId) {
+        cart = cart.filter(item => item.id !== itemId);
+        updateCartBadge();
+        renderCart();
+    }
+
+    function updateCartQuantity(itemId, newQuantity) {
+        if (newQuantity === 0) {
+            removeFromCart(itemId);
+        } else {
+            const item = cart.find(item => item.id === itemId);
+            if (item) {
+                item.quantity = newQuantity;
+                renderCart();
+            }
+        }
+    }
+
+    function getCartTotal() {
+        return cart.reduce((total, item) => total + (item.price * item.quantity), 0);
+    }
+
+    function getCartItemsCount() {
+        return cart.reduce((count, item) => count + item.quantity, 0);
+    }
+
+    function updateCartBadge() {
+        const badge = document.getElementById('cart-badge');
+        const count = getCartItemsCount();
+        if (count > 0) {
+            badge.textContent = count;
+            badge.style.display = 'block';
+        } else {
+            badge.style.display = 'none';
+        }
+    }
+
+    // Screen navigation
+    function showScreen(screen) {
+        // Hide all screens
+        document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+        document.querySelectorAll('.modal').forEach(m => m.classList.remove('active'));
+
+        // Show selected screen
+        document.getElementById(screen + '-screen').classList.add('active');
+
+        // Update navigation
+        document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+        event.currentTarget.classList.add('active');
+
+        currentScreen = screen;
+    }
+
+    // Category filtering
+    function setCategory(category) {
+        currentCategory = category;
+
+        // Update category buttons
+        document.querySelectorAll('.category-btn').forEach(btn => btn.classList.remove('active'));
+        event.currentTarget.classList.add('active');
+
+        filterItems();
+    }
+
+    // Item filtering and rendering
+    function filterItems() {
+        const searchQuery = document.getElementById('search-input').value.toLowerCase();
+        const filteredItems = sampleItems.filter(item => {
+            const matchesCategory = currentCategory === 'all' || item.category === currentCategory;
+            const matchesSearch = item.title.toLowerCase().includes(searchQuery) ||
+                item.tags.some(tag => tag.toLowerCase().includes(searchQuery)) ||
+                item.seller.toLowerCase().includes(searchQuery) ||
+                item.major.toLowerCase().includes(searchQuery);
+            return matchesCategory && matchesSearch;
+        });
+
+        renderItems(filteredItems);
+        updateItemCount(filteredItems.length);
+    }
+
+    function updateItemCount(count) {
+        const itemCountElement = document.getElementById('item-count');
+        itemCountElement.textContent = `${count} listing${count !== 1 ? 's' : ''}`;
+
+        const sectionTitle = document.querySelector('.section-title');
+        if (currentCategory === 'all') {
+            sectionTitle.textContent = 'All Items & Services';
+        } else {
+            const categoryName = currentCategory.charAt(0).toUpperCase() + currentCategory.slice(1);
+            sectionTitle.textContent = categoryName;
+        }
+    }
+
+    function renderItems(items) {
+        const container = document.getElementById('items-container');
+        const emptyState = document.getElementById('empty-state');
+
+        if (items.length === 0) {
+            container.style.display = 'none';
+            emptyState.style.display = 'block';
+            return;
+        }
+
+        container.style.display = 'block';
+        emptyState.style.display = 'none';
+
+        container.innerHTML = items.map(item => `
+                <div class="item-card fade-in">
+                    <div class="item-image">
+                        📷 Image
+                        <div class="item-badges">
+                            <span class="badge ${getTypeColor(item.type)}">${getTypeText(item.type)}</span>
+                        </div>
+                        <button class="favorite-btn" onclick="toggleFavorite(${item.id})">
+                            ♡
+                        </button>
+                    </div>
+                    <div class="item-content">
+                        <h3 class="item-title">${item.title}</h3>
+                        <div class="item-price-row">
+                            <span class="item-price">${item.price === 0 ? 'FREE' : '₵' + item.price}</span>
+                            <span class="item-condition">${item.condition}</span>
+                        </div>
+
+                        ${(item.type === 'trade' || item.acceptsTrade) ? `
+                            <div class="trade-indicator">
+                                <span class="trade-indicator-text">
+                                    🔄 ${item.type === 'trade' ? 'Open to Barter' : 'Also Accepts Trades'}
+                                </span>
+                            </div>
+                        ` : ''}
+
+                        <div class="item-seller">
+                            <span>${item.seller}</span>
+                            <span>•</span>
+                            <span>${item.year} ${item.major}</span>
+                        </div>
+                        <div class="item-tags">
+                            ${item.tags.slice(0, 3).map(tag => `<span class="tag">${tag}</span>`).join('')}
+                        </div>
+
+                        <div class="item-actions">
+                            <button class="btn btn-secondary" onclick="viewItemDetails(${item.id})">
+                                View Details
+                            </button>
+                            ${(item.type === 'sell' || item.type === 'service') && item.price > 0 ? `
+                                <button class="btn btn-primary" onclick="addToCart(${JSON.stringify(item).replace(/"/g, '&quot;')})">
+                                    🛒 Add to Cart
+                                </button>
+                            ` : ''}
+                        </div>
+
+                        <div class="item-time">${item.timePosted}</div>
+                    </div>
+                </div>
+            `).join('');
+    }
+
+    // Modal functions
+    function showCart() {
+        document.getElementById('cart-modal').classList.add('active');
+        renderCart();
+    }
+
+    function hideCart() {
+        document.getElementById('cart-modal').classList.remove('active');
+    }
+
+    function showCheckout() {
+        hideCart();
+        document.getElementById('checkout-modal').classList.add('active');
+        renderCheckout();
+    }
+
+    function hideCheckout() {
+        document.getElementById('checkout-modal').classList.remove('active');
+    }
+
+    function showOrders() {
+        document.getElementById('orders-modal').classList.add('active');
+        renderOrders();
+
+        // Update navigation
+        document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+        document.querySelector('.nav-item:nth-child(3)').classList.add('active');
+    }
+
+    function hideOrders() {
+        document.getElementById('orders-modal').classList.remove('active');
+
+        // Reset navigation to home
+        document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+        document.querySelector('.nav-item:first-child').classList.add('active');
+    }
+
+    function showUploadForm(type) {
+        document.getElementById('upload-modal').classList.add('active');
+
+        if (type === 'service') {
+            document.getElementById('upload-title').textContent = 'Offer Service';
+            document.getElementById('photo-section-title').textContent = 'Service Images';
+            document.getElementById('title-label').textContent = 'Service Title';
+            document.getElementById('item-title').placeholder = 'e.g., Mathematics Tutoring';
+            document.getElementById('condition-label').textContent = 'Availability';
+            document.getElementById('item-condition').innerHTML = `
+                    <option>Available</option>
+                    <option>Limited Availability</option>
+                    <option>Weekends Only</option>
+                    <option>By Appointment</option>
+                `;
+            document.getElementById('price-label').textContent = 'Price (₵) / Rate';
+            document.getElementById('item-description').placeholder = 'Describe your service, experience, availability, and what you offer...';
+            document.getElementById('publish-type').textContent = 'Service';
+
+            // Update category options
+            document.getElementById('item-category').innerHTML = `
+                    <option>Select Service Type</option>
+                    <option value="tutoring">Academic Tutoring</option>
+                    <option value="creative">Creative Services</option>
+                    <option value="technical">Technical Support</option>
+                    <option value="language">Language Services</option>
+                    <option value="lifestyle">Lifestyle Services</option>
+                `;
+        } else {
+            document.getElementById('upload-title').textContent = 'Add New Item';
+            document.getElementById('photo-section-title').textContent = 'Item Photos';
+            document.getElementById('title-label').textContent = 'Item Title';
+            document.getElementById('item-title').placeholder = 'e.g., MacBook Pro 2021';
+            document.getElementById('condition-label').textContent = 'Condition';
+            document.getElementById('item-condition').innerHTML = `
+                    <option>Select Condition</option>
+                    <option value="new">New</option>
+                    <option value="excellent">Excellent</option>
+                    <option value="good">Good</option>
+                    <option value="fair">Fair</option>
+                    <option value="poor">Poor</option>
+                `;
+            document.getElementById('price-label').textContent = 'Price (₵)';
+            document.getElementById('item-description').placeholder = 'Describe your item\'s condition, features, and any important details...';
+            document.getElementById('publish-type').textContent = 'Item';
+
+            // Reset category options
+            document.getElementById('item-category').innerHTML = `
+                    <option>Select Category</option>
+                    <option value="textbooks">Textbooks</option>
+                    <option value="electronics">Electronics</option>
+                    <option value="furniture">Furniture</option>
+                    <option value="clothing">Clothing</option>
+                `;
+        }
+    }
+
+    function hideUploadForm() {
+        document.getElementById('upload-modal').classList.remove('active');
+    }
+
+    function showProfileEdit() {
+        document.getElementById('profile-edit-modal').classList.add('active');
+    }
+
+    function hideProfileEdit() {
+        document.getElementById('profile-edit-modal').classList.remove('active');
+    }
+
+    // Render functions
+    function renderCart() {
+        const cartContent = document.getElementById('cart-content');
+        const cartSummary = document.getElementById('cart-summary');
+
+        if (cart.length === 0) {
+            cartContent.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-icon">🛒</div>
+                        <h3 class="empty-title">Your cart is empty</h3>
+                        <p class="empty-desc">Add some items to get started!</p>
+                        <button class="btn btn-primary" onclick="hideCart()">Continue Shopping</button>
+                    </div>
+                `;
+            cartSummary.style.display = 'none';
+        } else {
+            cartContent.innerHTML = cart.map(item => `
+                    <div class="cart-item">
+                        <div class="cart-item-image">
+                            📷
+                        </div>
+                        <div class="cart-item-content">
+                            <h4 class="cart-item-title">${item.title}</h4>
+                            <p class="cart-item-seller">${item.seller}</p>
+                            <div class="cart-item-controls">
+                                <span class="cart-item-price">₵${item.price}</span>
+                                <div class="quantity-controls">
+                                    <button class="quantity-btn" onclick="updateCartQuantity(${item.id}, ${item.quantity - 1})">-</button>
+                                    <span class="quantity">${item.quantity}</span>
+                                    <button class="quantity-btn" onclick="updateCartQuantity(${item.id}, ${item.quantity + 1})">+</button>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="remove-btn" onclick="removeFromCart(${item.id})">✕</button>
+                    </div>
+                `).join('');
+
+            document.getElementById('cart-total').textContent = '₵' + getCartTotal();
+            cartSummary.style.display = 'block';
+        }
+    }
+
+    function renderCheckout() {
+        const checkoutItems = document.getElementById('checkout-items');
+        const checkoutTotal = document.getElementById('checkout-total');
+        const finalTotal = document.getElementById('final-total');
+
+        checkoutItems.innerHTML = cart.map(item => `
+                <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.5rem 0;">
+                    <div>
+                        <span style="font-weight: 500;">${item.title}</span>
+                        <span style="color: #6b7280; font-size: 0.875rem;"> x${item.quantity}</span>
+                    </div>
+                    <span style="font-weight: 600;">₵${item.price * item.quantity}</span>
+                </div>
+            `).join('');
+
+        const total = getCartTotal();
+        checkoutTotal.textContent = '₵' + total;
+        finalTotal.textContent = total;
+    }
+
+    function renderOrders() {
+        const ordersContent = document.getElementById('orders-content');
+
+        if (orders.length === 0) {
+            ordersContent.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-icon">📦</div>
+                        <h3 class="empty-title">No orders yet</h3>
+                        <p class="empty-desc">Your orders will appear here</p>
+                        <button class="btn btn-primary" onclick="hideOrders()">Start Shopping</button>
+                    </div>
+                `;
+        } else {
+            ordersContent.innerHTML = orders.map(order => `
+                    <div class="order-card">
+                        <div class="order-header">
+                            <div>
+                                <div class="order-id">Order #${order.id}</div>
+                                <div class="order-date">${order.orderDate}</div>
+                            </div>
+                            <div class="status-badge ${getStatusColor(order.status)}">
+                                ${getStatusIcon(order.status)} ${getStatusText(order.status)}
+                            </div>
+                        </div>
+
+                        <div class="order-items">
+                            ${order.items.map(item => `
+                                <div class="order-item">
+                                    <span>${item.title} x${item.quantity}</span>
+                                    <span>₵${item.price * item.quantity}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+
+                        <div class="order-total">
+                            <div class="order-total-row">
+                                <span style="font-weight: 600;">Total</span>
+                                <span class="order-total-amount">₵${order.total}</span>
+                            </div>
+                            <div class="order-details">
+                                <span>Payment: ${order.paymentMethod}</span>
+                                <span>Delivery: ${order.deliveryMethod}</span>
+                            </div>
+                            ${order.estimatedDelivery ? `
+                                <p style="font-size: 0.875rem; color: #6b7280; margin-top: 0.25rem;">
+                                    Estimated delivery: ${order.estimatedDelivery}
+                                </p>
+                            ` : ''}
+                        </div>
+
+                        <div class="order-actions">
+                            <button class="btn btn-secondary" style="flex: 1;">Track Order</button>
+                            <button class="btn btn-secondary">Contact Seller</button>
+                        </div>
+                    </div>
+                `).join('');
+        }
+    }
+
+    // Action functions
+    function toggleFavorite(itemId) {
+        // Implementation for favorite toggle
+        const favoriteBtn = event.currentTarget;
+        favoriteBtn.innerHTML = favoriteBtn.innerHTML === '♡' ? '♥' : '♡';
+        favoriteBtn.style.color = favoriteBtn.innerHTML === '♥' ? '#ef4444' : '#6b7280';
+    }
+
+    function viewItemDetails(itemId) {
+        const item = sampleItems.find(i => i.id === itemId);
+        if (item) {
+            alert(`Item Details:\n\nTitle: ${item.title}\nPrice: ${item.price === 0 ? 'FREE' : '₵' + item.price}\nCondition: ${item.condition}\nSeller: ${item.seller}\nDescription: ${item.description}`);
+        }
+    }
+
+    function placeOrder() {
+        if (cart.length === 0) return;
+
+        const newOrder = {
+            id: `ORD${String(Date.now()).slice(-3)}`,
+            items: [...cart],
+            total: getCartTotal(),
+            status: 'processing',
+            orderDate: new Date().toISOString().split('T')[0],
+            estimatedDelivery: new Date(Date.now() + 2 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
+            paymentMethod: 'Mobile Money',
+            deliveryMethod: 'Campus Pickup'
+        };
+
+        orders.unshift(newOrder);
+        cart = [];
+        updateCartBadge();
+        hideCheckout();
+        showOrders();
+        showToast('Order placed successfully!');
+    }
+
+    function publishItem() {
+        showToast('Item published successfully!');
+        hideUploadForm();
+    }
+
+    function showToast(message) {
+        // Simple toast notification
+        const toast = document.createElement('div');
+        toast.style.cssText = `
+                position: fixed;
+                top: 20px;
+                left: 50%;
+                transform: translateX(-50%);
+                background-color: #16a34a;
+                color: white;
+                padding: 0.75rem 1.5rem;
+                border-radius: 0.5rem;
+                z-index: 1000;
+                font-weight: 500;
+            `;
+        toast.textContent = message;
+        document.body.appendChild(toast);
+
+        setTimeout(() => {
+            toast.remove();
+        }, 3000);
+    }
+
+    // Initialize app
+    function initApp() {
+        renderItems(sampleItems);
+        updateItemCount(sampleItems.length);
+        updateCartBadge();
+    }
+
+    // Event listeners
+    document.addEventListener('DOMContentLoaded', initApp);
+</script>
+</body>
+</html>
